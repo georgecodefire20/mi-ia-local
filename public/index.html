@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>Mi IA Local</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2334c6a3'/%3E%3Cpath d='M9 21V11l7 6 7-6v10' fill='none' stroke='%23082019' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-new" viewBox="0 0 24 24"><path d="M12 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"/><path d="M18.4 3.6a2 2 0 0 1 2.8 2.8L12.5 15l-3.5.9.9-3.5z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5" fill="currentColor"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h9a1 1 0 0 1 1 1v1"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 17v4M8 3h8l-1 7 3 3v2H6v-2l3-3z"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+    <symbol id="i-retry" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></symbol>
+  </svg>
+
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Conversaciones">
+      <div class="side-head">
+        <div class="brand"><span class="brand-mark" aria-hidden="true">M</span>Mi IA Local</div>
+        <button class="icon-btn only-mobile" id="closeSidebar" type="button" aria-label="Cerrar menú"><svg><use href="#i-x"/></svg></button>
+      </div>
+      <button class="side-action" id="newChat" type="button"><svg><use href="#i-new"/></svg>Nuevo chat</button>
+      <label class="search">
+        <svg><use href="#i-search"/></svg>
+        <span class="sr-only">Buscar en tus chats</span>
+        <input id="search" type="search" placeholder="Buscar en tus chats" autocomplete="off">
+      </label>
+      <nav class="chat-list" id="chatList"></nav>
+      <div class="side-foot">
+        <span class="dot" id="statusDot"></span>
+        <span id="statusText">Conectando…</span>
+      </div>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+
+    <main class="main is-empty" id="main">
+      <header class="topbar">
+        <button class="icon-btn only-mobile" id="openSidebar" type="button" aria-label="Abrir menú"><svg><use href="#i-menu"/></svg></button>
+        <h1 id="chatTitle">Mi IA Local</h1>
+      </header>
+
+      <section class="thread" id="thread" aria-live="polite"></section>
+
+      <div class="composer-area">
+        <h2 class="greeting">¿Por dónde empezamos?</h2>
+        <form class="composer" id="composer" autocomplete="off">
+          <div class="attachment" id="attachment" hidden>
+            <svg><use href="#i-wave"/></svg>
+            <span id="attachmentName"></span>
+            <button class="icon-btn small" id="removeAttachment" type="button" aria-label="Quitar audio"><svg><use href="#i-x"/></svg></button>
+          </div>
+          <div class="attachment image-attachment" id="imageAttachment" hidden>
+            <img id="imageThumb" alt="">
+            <span id="imageName"></span>
+            <button class="icon-btn small" id="removeImage" type="button" aria-label="Quitar imagen"><svg><use href="#i-x"/></svg></button>
+          </div>
+          <div class="attachment" id="docAttachment" hidden>
+            <svg><use href="#i-file"/></svg>
+            <span id="docName"></span>
+            <button class="icon-btn small" id="removeDoc" type="button" aria-label="Quitar documento"><svg><use href="#i-x"/></svg></button>
+          </div>
+
+          <div class="composer-row" id="writeRow">
+            <button class="icon-btn" id="attachBtn" type="button" aria-label="Adjuntar imagen, audio o documento" title="Adjuntar imagen, audio, PDF o Word"><svg><use href="#i-plus"/></svg></button>
+            <input id="fileInput" type="file" accept="image/*,audio/*,.wav,.mp3,.m4a,.ogg,.webm,.flac,.pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
+            <label class="sr-only" for="input">Mensaje</label>
+            <textarea id="input" rows="1" placeholder="Escribe tu mensaje"></textarea>
+            <label class="sr-only" for="modelSelect">Modelo</label>
+            <select id="modelSelect" title="Modelo"></select>
+            <button class="icon-btn" id="micBtn" type="button" aria-label="Grabar audio" title="Grabar audio"><svg><use href="#i-mic"/></svg></button>
+            <button class="send-btn" id="sendBtn" type="submit" aria-label="Enviar" title="Enviar"><svg><use href="#i-send"/></svg></button>
+          </div>
+
+          <div class="composer-row recording" id="recordRow" hidden>
+            <button class="icon-btn" id="cancelRecord" type="button" aria-label="Cancelar grabación" title="Cancelar"><svg><use href="#i-x"/></svg></button>
+            <canvas id="meter" height="36" aria-hidden="true"></canvas>
+            <span class="timer" id="recordTime">0:00</span>
+            <button class="send-btn" id="finishRecord" type="button" aria-label="Enviar audio" title="Enviar audio"><svg><use href="#i-check"/></svg></button>
+          </div>
+        </form>
+        <p class="footnote">Todo se procesa y se guarda en tu computadora. Las respuestas pueden contener errores.</p>
+      </div>
+    </main>
+
+    <div class="preview-resizer" id="previewResizer" role="separator" aria-orientation="vertical" aria-label="Cambiar ancho de la vista previa" hidden></div>
+    <aside class="preview" id="preview" aria-label="Vista previa del código" hidden>
+      <header class="preview-head">
+        <div class="preview-tabs" role="tablist">
+          <button class="preview-tab active" id="tabView" type="button" role="tab" aria-selected="true"><svg><use href="#i-eye"/></svg>Vista previa</button>
+          <button class="preview-tab" id="tabCode" type="button" role="tab" aria-selected="false"><svg><use href="#i-code"/></svg>Código</button>
+        </div>
+        <div class="preview-actions">
+          <button class="icon-btn" id="previewReload" type="button" aria-label="Volver a ejecutar" title="Volver a ejecutar"><svg><use href="#i-retry"/></svg></button>
+          <button class="icon-btn" id="previewCopy" type="button" aria-label="Copiar código" title="Copiar código"><svg><use href="#i-copy"/></svg></button>
+          <button class="icon-btn" id="previewOpen" type="button" aria-label="Abrir en pestaña nueva" title="Abrir en pestaña nueva"><svg><use href="#i-external"/></svg></button>
+          <button class="icon-btn" id="previewClose" type="button" aria-label="Cerrar vista previa" title="Cerrar"><svg><use href="#i-x"/></svg></button>
+        </div>
+      </header>
+      <div class="preview-body">
+        <!-- El aislamiento lo aplica el servidor con la directiva CSP "sandbox" de /preview/... -->
+        <iframe id="previewFrame" title="Vista previa"></iframe>
+        <pre class="preview-code" id="previewCode" hidden><code></code></pre>
+      </div>
+      <details class="preview-console" id="previewConsole" hidden>
+        <summary>Consola <span id="previewConsoleCount"></span></summary>
+        <ol id="previewConsoleList"></ol>
+      </details>
+    </aside>
+  </div>
+
+  <dialog class="modal" id="dialog">
+    <form method="dialog" id="dialogForm">
+      <h3 id="dialogTitle"></h3>
+      <p id="dialogText"></p>
+      <label class="sr-only" for="dialogInput">Nombre</label>
+      <input id="dialogInput" maxlength="80" autocomplete="off">
+      <div class="modal-actions">
+        <button class="btn" value="cancel" type="submit">Cancelar</button>
+        <button class="btn primary" id="dialogOk" value="ok" type="submit">Aceptar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script src="/app.js"></script>
+</body>
+</html>

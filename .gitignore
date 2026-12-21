@@ -1,0 +1,26 @@
+# Datos personales: conversaciones, audios, imágenes y documentos
+data/
+
+# Dependencias (se instalan con npm install)
+node_modules/
+
+# Configuración local de herramientas
+.claude/
+.vscode/
+.idea/
+
+# Variables de entorno y secretos
+.env
+.env.*
+*.key
+*.pem
+
+# Registros y archivos temporales
+*.log
+npm-debug.log*
+*.tmp
+
+# Archivos del sistema
+Thumbs.db
+desktop.ini
+.DS_Store
